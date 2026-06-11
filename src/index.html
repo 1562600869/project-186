@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pure CSS Hover Dropdown Menu - 使用文档</title>
+  <link rel="stylesheet" href="hover-menu.css">
+  <style>
+    /* === Documentation page styles === */
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+      color: #2c3e50;
+      line-height: 1.7;
+      background: #f8f9fb;
+    }
+
+    /* --- Layout --- */
+    .doc-container {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* --- Sidebar navigation --- */
+    .doc-sidebar {
+      width: 260px;
+      min-width: 260px;
+      background: #2c3e50;
+      color: #ecf0f1;
+      padding: 30px 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    .doc-sidebar h2 {
+      font-size: 16px;
+      padding: 0 24px;
+      margin: 0 0 20px;
+      color: #bdc3c7;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .doc-sidebar a {
+      display: block;
+      padding: 10px 24px;
+      color: #bdc3c7;
+      text-decoration: none;
+      font-size: 14px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .doc-sidebar a:hover {
+      background: #34495e;
+      color: #fff;
+    }
+
+    /* --- Main content --- */
+    .doc-main {
+      flex: 1;
+      padding: 40px 60px;
+      max-width: 900px;
+    }
+
+    .doc-main h1 {
+      font-size: 32px;
+      border-bottom: 3px solid #3498db;
+      padding-bottom: 12px;
+      margin-bottom: 8px;
+    }
+
+    .doc-main h2 {
+      font-size: 24px;
+      margin-top: 50px;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    .doc-main h3 {
+      font-size: 18px;
+      margin-top: 30px;
+      color: #34495e;
+    }
+
+    .doc-main p {
+      margin: 12px 0;
+      color: #444;
+    }
+
+    /* --- Code blocks --- */
+    pre {
+      background: #1e1e2e;
+      color: #cdd6f4;
+      padding: 20px 24px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 14px;
+      line-height: 1.6;
+      margin: 16px 0;
+    }
+
+    code {
+      font-family: "SF Mono", "Fira Code", "Cascadia Code", Consolas, monospace;
+    }
+
+    :not(pre) > code {
+      background: #eef1f5;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 13px;
+      color: #c0392b;
+    }
+
+    /* --- Syntax highlighting --- */
+    .hl-tag { color: #89b4fa; }
+    .hl-attr { color: #a6e3a1; }
+    .hl-val { color: #f9e2af; }
+    .hl-comment { color: #6c7086; font-style: italic; }
+    .hl-prop { color: #cba6f7; }
+    .hl-value { color: #a6e3a1; }
+    .hl-selector { color: #f38ba8; }
+    .hl-pseudo { color: #fab387; }
+
+    /* --- Tables --- */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 14px;
+    }
+
+    th {
+      background: #34495e;
+      color: #fff;
+      text-align: left;
+      padding: 12px 16px;
+    }
+
+    td {
+      padding: 10px 16px;
+      border-bottom: 1px solid #e8e8e8;
+    }
+
+    tr:hover td {
+      background: #f0f4f8;
+    }
+
+    /* --- Info boxes --- */
+    .info-box {
+      padding: 16px 20px;
+      border-radius: 6px;
+      margin: 20px 0;
+      font-size: 14px;
+    }
+
+    .info-box.note {
+      background: #eaf4fe;
+      border-left: 4px solid #3498db;
+    }
+
+    .info-box.warning {
+      background: #fef9e7;
+      border-left: 4px solid #f39c12;
+    }
+
+    .info-box.tip {
+      background: #eafaf1;
+      border-left: 4px solid #27ae60;
+    }
+
+    .info-box strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* --- Live demo area --- */
+    .live-demo {
+      background: #fff;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 30px;
+      margin: 20px 0;
+      min-height: 200px;
+    }
+
+    .live-demo-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #999;
+      margin-bottom: 16px;
+    }
+
+    /* --- Structure diagram --- */
+    .structure-diagram {
+      background: #1e1e2e;
+      color: #cdd6f4;
+      padding: 24px;
+      border-radius: 8px;
+      font-family: "SF Mono", Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.8;
+      margin: 16px 0;
+      overflow-x: auto;
+    }
+
+    .structure-diagram .indent { padding-left: 24px; display: block; }
+    .structure-diagram .indent2 { padding-left: 48px; display: block; }
+    .structure-diagram .indent3 { padding-left: 72px; display: block; }
+    .structure-diagram .dim { color: #6c7086; }
+    .structure-diagram .hl { color: #89b4fa; }
+    .structure-diagram .cls { color: #a6e3a1; }
+    .structure-diagram .arrow-note { color: #f9e2af; }
+  </style>
+</head>
+<body>
+
+<div class="doc-container">
+
+  <!-- ====== Sidebar ====== -->
+  <nav class="doc-sidebar">
+    <h2>Menu Docs</h2>
+    <a href="#overview">Overview</a>
+    <a href="#quick-start">Quick Start</a>
+    <a href="#html-structure">HTML Structure</a>
+    <a href="#class-reference">Class Reference</a>
+    <a href="#arrow-pseudo">Arrow Pseudo-element</a>
+    <a href="#transition">Transition Animation</a>
+    <a href="#nested-submenu">Nested Submenu</a>
+    <a href="#live-demo">Live Demo</a>
+    <a href="#customization">Customization</a>
+    <a href="#api-reference">API Reference</a>
+  </nav>
+
+  <!-- ====== Main Content ====== -->
+  <main class="doc-main">
+
+    <!-- ===== Overview ===== -->
+    <h1 id="overview">Pure CSS Hover Dropdown Menu</h1>
+    <p>一个<strong>不依赖 JavaScript</strong> 的纯 CSS 下拉菜单组件，通过 <code>:hover</code> 伪类触发子菜单的展开与收起，支持多级嵌套、箭头指示器和平滑过渡动画。</p>
+
+    <table>
+      <tr><th>特性</th><th>说明</th></tr>
+      <tr><td>零 JS 依赖</td><td>纯 CSS 实现，无需任何 JavaScript</td></tr>
+      <tr><td>多级嵌套</td><td>支持二级及以上子菜单嵌套</td></tr>
+      <tr><td>箭头指示器</td><td>通过 <code>::after</code> 伪元素绘制，悬停时旋转</td></tr>
+      <tr><td>平滑动画</td><td><code>opacity</code> + <code>transform</code> 过渡，GPU 加速</td></tr>
+      <tr><td>体积</td><td>CSS 文件约 3KB（未压缩）</td></tr>
+    </table>
+
+    <!-- ===== Quick Start ===== -->
+    <h2 id="quick-start">Quick Start</h2>
+    <p>只需两步即可使用：</p>
+
+    <h3>1. 引入样式文件</h3>
+<pre><code><span class="hl-tag">&lt;link</span> <span class="hl-attr">rel=</span><span class="hl-val">"stylesheet"</span> <span class="hl-attr">href=</span><span class="hl-val">"hover-menu.css"</span><span class="hl-tag">&gt;</span></code></pre>
+
+    <h3>2. 添加 HTML 结构</h3>
+<pre><code><span class="hl-tag">&lt;nav&gt;</span>
+  <span class="hl-tag">&lt;ul</span> <span class="hl-attr">class=</span><span class="hl-val">"hover-menu"</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;li&gt;</span><span class="hl-tag">&lt;a</span> <span class="hl-attr">href=</span><span class="hl-val">"#"</span><span class="hl-tag">&gt;</span>Home<span class="hl-tag">&lt;/a&gt;&lt;/li&gt;</span>
+    <span class="hl-tag">&lt;li</span> <span class="hl-attr">class=</span><span class="hl-val">"has-submenu"</span><span class="hl-tag">&gt;</span>
+      <span class="hl-tag">&lt;a</span> <span class="hl-attr">href=</span><span class="hl-val">"#"</span><span class="hl-tag">&gt;</span>Products<span class="hl-tag">&lt;/a&gt;</span>
+      <span class="hl-tag">&lt;ul&gt;</span>
+        <span class="hl-tag">&lt;li&gt;&lt;a</span> <span class="hl-attr">href=</span><span class="hl-val">"#"</span><span class="hl-tag">&gt;</span>Item 1<span class="hl-tag">&lt;/a&gt;&lt;/li&gt;</span>
+        <span class="hl-tag">&lt;li&gt;&lt;a</span> <span class="hl-attr">href=</span><span class="hl-val">"#"</span><span class="hl-tag">&gt;</span>Item 2<span class="hl-tag">&lt;/a&gt;&lt;/li&gt;</span>
+      <span class="hl-tag">&lt;/ul&gt;</span>
+    <span class="hl-tag">&lt;/li&gt;</span>
+  <span class="hl-tag">&lt;/ul&gt;</span>
+<span class="hl-tag">&lt;/nav&gt;</span></code></pre>
+
+    <!-- ===== HTML Structure ===== -->
+    <h2 id="html-structure">HTML Structure</h2>
+    <p>组件采用标准 <code>&lt;ul&gt; / &lt;li&gt;</code> 嵌套列表结构。下图展示了完整的 DOM 层级关系：</p>
+
+    <div class="structure-diagram">
+      <span class="dim">&lt;nav&gt;</span>
+      <span class="indent"><span class="hl">ul.hover-menu</span> <span class="dim">── 根容器，flex 水平排列</span></span>
+      <span class="indent2"><span class="hl">li</span> <span class="dim">── 普通菜单项（无子菜单）</span></span>
+      <span class="indent3">a <span class="dim">── 链接文本</span></span>
+      <span class="indent2"><span class="hl">li<span class="cls">.has-submenu</span></span> <span class="dim">── 含子菜单的项</span></span>
+      <span class="indent3">a <span class="dim">── 链接文本</span> <span class="arrow-note">← ::after 绘制箭头 ▼</span></span>
+      <span class="indent3"><span class="hl">ul</span> <span class="dim">── 子菜单容器（absolute 定位）</span></span>
+      <span class="indent3">&nbsp;&nbsp;<span class="hl">li</span> &gt; a <span class="dim">── 子菜单项</span></span>
+      <span class="indent3">&nbsp;&nbsp;<span class="hl">li<span class="cls">.has-submenu</span></span> <span class="dim">── 可继续嵌套</span></span>
+      <span class="indent3">&nbsp;&nbsp;&nbsp;&nbsp;a <span class="arrow-note">← ::after 绘制箭头 ▶</span></span>
+      <span class="indent3">&nbsp;&nbsp;&nbsp;&nbsp;<span class="hl">ul</span> &gt; li &gt; a <span class="dim">── 二级子菜单</span></span>
+      <span class="dim">&lt;/nav&gt;</span>
+    </div>
+
+    <div class="info-box note">
+      <strong>关键规则</strong>
+      <ul style="margin:0; padding-left:20px;">
+        <li>根元素必须使用 <code>class="hover-menu"</code></li>
+        <li>包含子菜单的 <code>&lt;li&gt;</code> 必须添加 <code>class="has-submenu"</code>（用于渲染箭头指示器）</li>
+        <li>子菜单必须是 <code>&lt;li&gt;</code> 的直接子元素 <code>&lt;ul&gt;</code></li>
+        <li>每个菜单项内必须包含一个 <code>&lt;a&gt;</code> 标签</li>
+      </ul>
+    </div>
+
+    <!-- ===== Class Reference ===== -->
+    <h2 id="class-reference">Class Reference</h2>
+    <table>
+      <tr>
+        <th>Class</th>
+        <th>应用元素</th>
+        <th>说明</th>
+      </tr>
+      <tr>
+        <td><code>.hover-menu</code></td>
+        <td><code>&lt;ul&gt;</code></td>
+        <td>根容器。启用 <code>display: flex</code> 横向排列，设置背景色和圆角。</td>
+      </tr>
+      <tr>
+        <td><code>.has-submenu</code></td>
+        <td><code>&lt;li&gt;</code></td>
+        <td>标记此菜单项拥有子菜单。CSS 据此通过 <code>::after</code> 生成箭头指示器。</td>
+      </tr>
+    </table>
+
+    <!-- ===== Arrow Pseudo-element ===== -->
+    <h2 id="arrow-pseudo">Arrow Pseudo-element (箭头伪元素)</h2>
+    <p>箭头指示器完全通过 CSS <code>::after</code> 伪元素和 <code>border</code> 三角形技术实现，无需额外图标或字体。</p>
+
+    <h3>一级菜单箭头（向下 ▼）</h3>
+    <p>一级菜单的 <code>.has-submenu &gt; a::after</code> 绘制一个向下的三角形：</p>
+
+<pre><code><span class="hl-comment">/* 选择器：一级菜单中含子菜单的链接 */</span>
+<span class="hl-selector">.hover-menu &gt; li.has-submenu &gt; a</span><span class="hl-pseudo">::after</span> {
+  <span class="hl-prop">content</span>: <span class="hl-value">""</span>;
+  <span class="hl-prop">display</span>: <span class="hl-value">inline-block</span>;
+  <span class="hl-prop">width</span>: <span class="hl-value">0</span>;
+  <span class="hl-prop">height</span>: <span class="hl-value">0</span>;
+  <span class="hl-prop">margin-left</span>: <span class="hl-value">8px</span>;
+  <span class="hl-prop">vertical-align</span>: <span class="hl-value">middle</span>;
+
+  <span class="hl-comment">/* 三角形原理：                            */</span>
+  <span class="hl-comment">/* 左右 border 透明 → 形成三角形两腰        */</span>
+  <span class="hl-comment">/* 上 border 有色   → 形成三角形底边（视觉顶部）*/</span>
+  <span class="hl-prop">border-left</span>:   <span class="hl-value">5px solid transparent</span>;
+  <span class="hl-prop">border-right</span>:  <span class="hl-value">5px solid transparent</span>;
+  <span class="hl-prop">border-top</span>:    <span class="hl-value">5px solid currentColor</span>;
+
+  <span class="hl-comment">/* 悬停旋转过渡 */</span>
+  <span class="hl-prop">transition</span>: <span class="hl-value">transform 0.3s ease</span>;
+}
+
+<span class="hl-comment">/* 悬停时箭头旋转 180° → 朝上 ▲ */</span>
+<span class="hl-selector">.hover-menu &gt; li.has-submenu:hover &gt; a</span><span class="hl-pseudo">::after</span> {
+  <span class="hl-prop">transform</span>: <span class="hl-value">rotate(180deg)</span>;
+}</code></pre>
+
+    <div class="info-box tip">
+      <strong>为什么使用 currentColor？</strong>
+      <code>border-top: 5px solid currentColor</code> 使箭头颜色自动继承链接文字颜色，无需额外设置。当 <code>&lt;a&gt;</code> 在 hover 时变色，箭头也会同步变化。
+    </div>
+
+    <h3>二级菜单箭头（向右 ▶）</h3>
+    <p>二级子菜单的箭头指向右侧，表示还有下级菜单展开方向：</p>
+
+<pre><code><span class="hl-comment">/* 二级菜单中含子菜单的箭头：向右 ▶ */</span>
+<span class="hl-selector">.hover-menu &gt; li &gt; ul &gt; li.has-submenu &gt; a</span><span class="hl-pseudo">::after</span> {
+  <span class="hl-prop">content</span>: <span class="hl-value">""</span>;
+  <span class="hl-prop">display</span>: <span class="hl-value">inline-block</span>;
+  <span class="hl-prop">width</span>: <span class="hl-value">0</span>;  <span class="hl-prop">height</span>: <span class="hl-value">0</span>;
+  <span class="hl-prop">float</span>: <span class="hl-value">right</span>;
+  <span class="hl-prop">margin-top</span>: <span class="hl-value">6px</span>;
+
+  <span class="hl-comment">/* 三角形朝右：上下透明，左边有色 */</span>
+  <span class="hl-prop">border-top</span>:    <span class="hl-value">5px solid transparent</span>;
+  <span class="hl-prop">border-bottom</span>: <span class="hl-value">5px solid transparent</span>;
+  <span class="hl-prop">border-left</span>:   <span class="hl-value">5px solid currentColor</span>;
+
+  <span class="hl-prop">transition</span>: <span class="hl-value">transform 0.3s ease</span>;
+}
+
+<span class="hl-comment">/* 悬停时箭头右移 4px，提示展开方向 */</span>
+<span class="hl-selector">.hover-menu &gt; li &gt; ul &gt; li.has-submenu:hover &gt; a</span><span class="hl-pseudo">::after</span> {
+  <span class="hl-prop">transform</span>: <span class="hl-value">translateX(4px)</span>;
+}</code></pre>
+
+    <h3>箭头三角形原理图</h3>
+    <table>
+      <tr>
+        <th>方向</th>
+        <th>透明边</th>
+        <th>有色边</th>
+        <th>效果</th>
+      </tr>
+      <tr>
+        <td>向下 ▼</td>
+        <td><code>border-left</code>, <code>border-right</code></td>
+        <td><code>border-top</code></td>
+        <td>一级菜单指示器</td>
+      </tr>
+      <tr>
+        <td>向右 ▶</td>
+        <td><code>border-top</code>, <code>border-bottom</code></td>
+        <td><code>border-left</code></td>
+        <td>二级菜单指示器</td>
+      </tr>
+      <tr>
+        <td>向上 ▲</td>
+        <td><code>border-left</code>, <code>border-right</code></td>
+        <td><code>border-bottom</code></td>
+        <td>一级箭头 hover 后旋转效果</td>
+      </tr>
+    </table>
+
+    <!-- ===== Transition Animation ===== -->
+    <h2 id="transition">Transition Animation (过渡动画)</h2>
+    <p>子菜单的展开/收起通过三个 CSS 属性协同实现平滑的过渡动画效果：</p>
+
+    <h3>动画属性分解</h3>
+    <table>
+      <tr>
+        <th>属性</th>
+        <th>隐藏态</th>
+        <th>显示态</th>
+        <th>作用</th>
+      </tr>
+      <tr>
+        <td><code>opacity</code></td>
+        <td><code>0</code></td>
+        <td><code>1</code></td>
+        <td>淡入/淡出效果</td>
+      </tr>
+      <tr>
+        <td><code>visibility</code></td>
+        <td><code>hidden</code></td>
+        <td><code>visible</code></td>
+        <td>彻底隐藏元素（不响应点击/hover）</td>
+      </tr>
+      <tr>
+        <td><code>transform</code></td>
+        <td><code>translateY(-8px)</code></td>
+        <td><code>translateY(0)</code></td>
+        <td>轻微上滑入场效果（GPU 加速）</td>
+      </tr>
+    </table>
+
+    <h3>一级子菜单过渡代码</h3>
+<pre><code><span class="hl-comment">/* 隐藏状态（默认） */</span>
+<span class="hl-selector">.hover-menu &gt; li &gt; ul</span> {
+  <span class="hl-prop">position</span>: <span class="hl-value">absolute</span>;
+  <span class="hl-prop">top</span>: <span class="hl-value">100%</span>;         <span class="hl-comment">/* 紧贴父项底部 */</span>
+  <span class="hl-prop">left</span>: <span class="hl-value">0</span>;
+
+  <span class="hl-comment">/* 初始：透明 + 不可见 + 上移 8px */</span>
+  <span class="hl-prop">opacity</span>: <span class="hl-value">0</span>;
+  <span class="hl-prop">visibility</span>: <span class="hl-value">hidden</span>;
+  <span class="hl-prop">transform</span>: <span class="hl-value">translateY(-8px)</span>;
+
+  <span class="hl-comment">/* 三属性同步过渡 0.3s */</span>
+  <span class="hl-prop">transition</span>:
+    <span class="hl-value">opacity 0.3s ease</span>,
+    <span class="hl-value">transform 0.3s ease</span>,
+    <span class="hl-value">visibility 0.3s ease</span>;
+}
+
+<span class="hl-comment">/* 悬停触发：显示状态 */</span>
+<span class="hl-selector">.hover-menu &gt; li:hover &gt; ul</span> {
+  <span class="hl-prop">opacity</span>: <span class="hl-value">1</span>;
+  <span class="hl-prop">visibility</span>: <span class="hl-value">visible</span>;
+  <span class="hl-prop">transform</span>: <span class="hl-value">translateY(0)</span>;
+}</code></pre>
+
+    <div class="info-box note">
+      <strong>为什么同时使用 opacity 和 visibility？</strong>
+      <p style="margin:4px 0 0;"><code>opacity: 0</code> 只是视觉透明，元素仍然占据空间、可被点击。<code>visibility: hidden</code> 真正地使元素不可交互。两者结合，既能实现淡入淡出动画（<code>opacity</code> 支持过渡），又能确保隐藏时不阻挡页面其他元素（<code>visibility</code> 阻止鼠标事件）。</p>
+    </div>
+
+    <div class="info-box tip">
+      <strong>为什么不用 display: none？</strong>
+      <p style="margin:4px 0 0;"><code>display</code> 属性不支持 CSS transition 过渡动画。如果用 <code>display: none → block</code> 切换，子菜单会突然出现/消失，没有平滑效果。</p>
+    </div>
+
+    <h3>二级子菜单过渡</h3>
+    <p>二级子菜单从左侧滑入（<code>translateX</code>），而非从上方滑入，以匹配其水平展开方向：</p>
+
+<pre><code><span class="hl-comment">/* 二级子菜单：从左侧滑入 */</span>
+<span class="hl-selector">.hover-menu &gt; li &gt; ul &gt; li &gt; ul</span> {
+  <span class="hl-prop">position</span>: <span class="hl-value">absolute</span>;
+  <span class="hl-prop">top</span>: <span class="hl-value">0</span>;
+  <span class="hl-prop">left</span>: <span class="hl-value">100%</span>;       <span class="hl-comment">/* 紧贴父项右侧 */</span>
+
+  <span class="hl-prop">opacity</span>: <span class="hl-value">0</span>;
+  <span class="hl-prop">visibility</span>: <span class="hl-value">hidden</span>;
+  <span class="hl-prop">transform</span>: <span class="hl-value">translateX(-8px)</span>;  <span class="hl-comment">/* 水平方向偏移 */</span>
+
+  <span class="hl-prop">transition</span>:
+    <span class="hl-value">opacity 0.3s ease</span>,
+    <span class="hl-value">transform 0.3s ease</span>,
+    <span class="hl-value">visibility 0.3s ease</span>;
+}</code></pre>
+
+    <!-- ===== Nested Submenu ===== -->
+    <h2 id="nested-submenu">Nested Submenu (多级嵌套)</h2>
+    <p>在子菜单内再次使用 <code>.has-submenu</code> 即可实现多级嵌套：</p>
+
+<pre><code><span class="hl-tag">&lt;ul</span> <span class="hl-attr">class=</span><span class="hl-val">"hover-menu"</span><span class="hl-tag">&gt;</span>
+  <span class="hl-tag">&lt;li</span> <span class="hl-attr">class=</span><span class="hl-val">"has-submenu"</span><span class="hl-tag">&gt;</span>
+    <span class="hl-tag">&lt;a</span> <span class="hl-attr">href=</span><span class="hl-val">"#"</span><span class="hl-tag">&gt;</span>Categories<span class="hl-tag">&lt;/a&gt;</span>
+    <span class="hl-tag">&lt;ul&gt;</span>
+      <span class="hl-comment">&lt;!-- 嵌套的子菜单 --&gt;</span>
+      <span class="hl-tag">&lt;li</span> <span class="hl-attr">class=</span><span class="hl-val">"has-submenu"</span><span class="hl-tag">&gt;</span>
+        <span class="hl-tag">&lt;a</span> <span class="hl-attr">href=</span><span class="hl-val">"#"</span><span class="hl-tag">&gt;</span>Frontend<span class="hl-tag">&lt;/a&gt;</span>
+        <span class="hl-tag">&lt;ul&gt;</span>
+          <span class="hl-tag">&lt;li&gt;&lt;a</span> <span class="hl-attr">href=</span><span class="hl-val">"#"</span><span class="hl-tag">&gt;</span>HTML<span class="hl-tag">&lt;/a&gt;&lt;/li&gt;</span>
+          <span class="hl-tag">&lt;li&gt;&lt;a</span> <span class="hl-attr">href=</span><span class="hl-val">"#"</span><span class="hl-tag">&gt;</span>CSS<span class="hl-tag">&lt;/a&gt;&lt;/li&gt;</span>
+          <span class="hl-tag">&lt;li&gt;&lt;a</span> <span class="hl-attr">href=</span><span class="hl-val">"#"</span><span class="hl-tag">&gt;</span>JavaScript<span class="hl-tag">&lt;/a&gt;&lt;/li&gt;</span>
+        <span class="hl-tag">&lt;/ul&gt;</span>
+      <span class="hl-tag">&lt;/li&gt;</span>
+      <span class="hl-tag">&lt;li&gt;&lt;a</span> <span class="hl-attr">href=</span><span class="hl-val">"#"</span><span class="hl-tag">&gt;</span>DevOps<span class="hl-tag">&lt;/a&gt;&lt;/li&gt;</span>
+    <span class="hl-tag">&lt;/ul&gt;</span>
+  <span class="hl-tag">&lt;/li&gt;</span>
+<span class="hl-tag">&lt;/ul&gt;</span></code></pre>
+
+    <!-- ===== Live Demo ===== -->
+    <h2 id="live-demo">Live Demo</h2>
+
+    <h3>Basic Dropdown</h3>
+    <div class="live-demo">
+      <div class="live-demo-label">Interactive Demo - Hover to expand</div>
+      <nav>
+        <ul class="hover-menu">
+          <li><a href="#">Home</a></li>
+          <li class="has-submenu">
+            <a href="#">Products</a>
+            <ul>
+              <li><a href="#">Software</a></li>
+              <li><a href="#">Hardware</a></li>
+              <li><a href="#">Services</a></li>
+            </ul>
+          </li>
+          <li class="has-submenu">
+            <a href="#">Company</a>
+            <ul>
+              <li><a href="#">About Us</a></li>
+              <li><a href="#">Team</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Contact</a></li>
+            </ul>
+          </li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <h3>Nested Submenu</h3>
+    <div class="live-demo">
+      <div class="live-demo-label">Interactive Demo - Multi-level nesting</div>
+      <nav>
+        <ul class="hover-menu">
+          <li><a href="#">Home</a></li>
+          <li class="has-submenu">
+            <a href="#">Categories</a>
+            <ul>
+              <li class="has-submenu">
+                <a href="#">Frontend</a>
+                <ul>
+                  <li><a href="#">HTML</a></li>
+                  <li><a href="#">CSS</a></li>
+                  <li><a href="#">JavaScript</a></li>
+                </ul>
+              </li>
+              <li class="has-submenu">
+                <a href="#">Backend</a>
+                <ul>
+                  <li><a href="#">Node.js</a></li>
+                  <li><a href="#">Python</a></li>
+                  <li><a href="#">Go</a></li>
+                </ul>
+              </li>
+              <li><a href="#">DevOps</a></li>
+            </ul>
+          </li>
+          <li class="has-submenu">
+            <a href="#">Resources</a>
+            <ul>
+              <li><a href="#">Documentation</a></li>
+              <li><a href="#">Tutorials</a></li>
+              <li><a href="#">FAQ</a></li>
+            </ul>
+          </li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <!-- ===== Customization ===== -->
+    <h2 id="customization">Customization (自定义)</h2>
+    <p>通过覆盖 CSS 变量或直接修改以下属性来自定义菜单外观：</p>
+
+    <table>
+      <tr>
+        <th>属性</th>
+        <th>默认值</th>
+        <th>说明</th>
+      </tr>
+      <tr>
+        <td>菜单栏背景色</td>
+        <td><code>#2c3e50</code></td>
+        <td>修改 <code>.hover-menu</code> 的 <code>background</code></td>
+      </tr>
+      <tr>
+        <td>菜单栏圆角</td>
+        <td><code>6px</code></td>
+        <td>修改 <code>.hover-menu</code> 的 <code>border-radius</code></td>
+      </tr>
+      <tr>
+        <td>菜单项内边距</td>
+        <td><code>14px 22px</code></td>
+        <td>修改 <code>.hover-menu > li > a</code> 的 <code>padding</code></td>
+      </tr>
+      <tr>
+        <td>子菜单最小宽度</td>
+        <td><code>200px</code></td>
+        <td>修改 <code>.hover-menu > li > ul</code> 的 <code>min-width</code></td>
+      </tr>
+      <tr>
+        <td>过渡时长</td>
+        <td><code>0.3s</code></td>
+        <td>修改各 <code>transition</code> 中的时间值</td>
+      </tr>
+      <tr>
+        <td>箭头大小</td>
+        <td><code>5px</code></td>
+        <td>修改 <code>::after</code> 中 <code>border</code> 宽度</td>
+      </tr>
+      <tr>
+        <td>子菜单阴影</td>
+        <td><code>0 8px 24px rgba(0,0,0,0.15)</code></td>
+        <td>修改 <code>box-shadow</code> 值</td>
+      </tr>
+    </table>
+
+    <!-- ===== API Reference ===== -->
+    <h2 id="api-reference">API Reference (完整选择器参考)</h2>
+    <table>
+      <tr>
+        <th>选择器</th>
+        <th>用途</th>
+      </tr>
+      <tr>
+        <td><code>.hover-menu</code></td>
+        <td>根容器，flex 水平排列</td>
+      </tr>
+      <tr>
+        <td><code>.hover-menu &gt; li &gt; a</code></td>
+        <td>一级菜单链接样式</td>
+      </tr>
+      <tr>
+        <td><code>.hover-menu &gt; li:hover &gt; a</code></td>
+        <td>一级菜单悬停反馈</td>
+      </tr>
+      <tr>
+        <td><code>.hover-menu &gt; li.has-submenu &gt; a::after</code></td>
+        <td>一级箭头（▼ 向下三角形）</td>
+      </tr>
+      <tr>
+        <td><code>.hover-menu &gt; li.has-submenu:hover &gt; a::after</code></td>
+        <td>一级箭头悬停旋转 180°</td>
+      </tr>
+      <tr>
+        <td><code>.hover-menu &gt; li &gt; ul</code></td>
+        <td>一级子菜单容器（隐藏态）</td>
+      </tr>
+      <tr>
+        <td><code>.hover-menu &gt; li:hover &gt; ul</code></td>
+        <td>一级子菜单展开态</td>
+      </tr>
+      <tr>
+        <td><code>.hover-menu &gt; li &gt; ul &gt; li &gt; a</code></td>
+        <td>子菜单项链接样式</td>
+      </tr>
+      <tr>
+        <td><code>.hover-menu &gt; li &gt; ul &gt; li.has-submenu &gt; a::after</code></td>
+        <td>二级箭头（▶ 向右三角形）</td>
+      </tr>
+      <tr>
+        <td><code>.hover-menu &gt; li &gt; ul &gt; li &gt; ul</code></td>
+        <td>二级子菜单容器</td>
+      </tr>
+      <tr>
+        <td><code>.hover-menu &gt; li &gt; ul &gt; li:hover &gt; ul</code></td>
+        <td>二级子菜单展开态</td>
+      </tr>
+    </table>
+
+    <div class="info-box warning">
+      <strong>移动端兼容性说明</strong>
+      <p style="margin:4px 0 0;">本组件基于 <code>:hover</code> 伪类实现，<strong>未提供移动端触摸屏兼容方案</strong>。在触摸设备上，<code>:hover</code> 行为不一致——部分浏览器会在第一次点击时触发 hover 状态，第二次点击才跳转链接，体验不佳。如需移动端支持，建议：</p>
+      <ul style="margin:8px 0 0; padding-left:20px;">
+        <li>使用 <code>checkbox hack</code> 或 <code>:focus-within</code> 伪类替代 <code>:hover</code></li>
+        <li>通过媒体查询 <code>@media (hover: hover)</code> 区分触摸与非触摸设备</li>
+        <li>引入少量 JavaScript 来处理 <code>touchstart</code> 事件</li>
+      </ul>
+    </div>
+
+  </main>
+</div>
+
+</body>
+</html>

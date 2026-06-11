@@ -1,0 +1,188 @@
+/* ============================================
+   Pure CSS Hover Dropdown Menu Component
+   ============================================ */
+
+/* --- Reset & Base --- */
+.hover-menu,
+.hover-menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.hover-menu {
+  display: flex;
+  position: relative;
+  background: #2c3e50;
+  border-radius: 6px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 15px;
+}
+
+/* --- Top-level menu items --- */
+.hover-menu > li {
+  position: relative;
+}
+
+.hover-menu > li > a {
+  display: block;
+  padding: 14px 22px;
+  color: #ecf0f1;
+  text-decoration: none;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.hover-menu > li > a:hover,
+.hover-menu > li:hover > a {
+  background-color: #34495e;
+  color: #fff;
+}
+
+/* First item rounded left, last item rounded right */
+.hover-menu > li:first-child > a {
+  border-radius: 6px 0 0 6px;
+}
+
+.hover-menu > li:last-child > a {
+  border-radius: 0 6px 6px 0;
+}
+
+/* --- Arrow indicator (pseudo-element) --- */
+.hover-menu > li.has-submenu > a::after {
+  content: "";
+  display: inline-block;
+  width: 0;
+  height: 0;
+  margin-left: 8px;
+  vertical-align: middle;
+  /* Triangle pointing down */
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 5px solid currentColor;
+  /* Arrow rotation transition */
+  transition: transform 0.3s ease;
+}
+
+/* Rotate arrow on hover */
+.hover-menu > li.has-submenu:hover > a::after {
+  transform: rotate(180deg);
+}
+
+/* --- Submenu (dropdown) --- */
+.hover-menu > li > ul {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 200px;
+  background: #fff;
+  border-radius: 0 0 6px 6px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+
+  /* --- Transition animation --- */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease,
+    visibility 0.3s ease;
+}
+
+/* Show submenu on hover */
+.hover-menu > li:hover > ul {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* --- Submenu items --- */
+.hover-menu > li > ul > li > a {
+  display: block;
+  padding: 11px 20px;
+  color: #2c3e50;
+  text-decoration: none;
+  border-bottom: 1px solid #f0f0f0;
+  transition: background-color 0.2s ease, padding-left 0.2s ease;
+}
+
+.hover-menu > li > ul > li:last-child > a {
+  border-bottom: none;
+  border-radius: 0 0 6px 6px;
+}
+
+.hover-menu > li > ul > li > a:hover {
+  background-color: #f7f9fc;
+  padding-left: 26px;
+  color: #2980b9;
+}
+
+/* --- Second-level submenu (nested) --- */
+.hover-menu > li > ul > li {
+  position: relative;
+}
+
+.hover-menu > li > ul > li.has-submenu > a::after {
+  content: "";
+  display: inline-block;
+  width: 0;
+  height: 0;
+  float: right;
+  margin-top: 6px;
+  /* Triangle pointing right */
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left: 5px solid currentColor;
+  transition: transform 0.3s ease;
+}
+
+.hover-menu > li > ul > li.has-submenu:hover > a::after {
+  transform: translateX(4px);
+}
+
+.hover-menu > li > ul > li > ul {
+  position: absolute;
+  top: 0;
+  left: 100%;
+  min-width: 180px;
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-8px);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease,
+    visibility 0.3s ease;
+}
+
+.hover-menu > li > ul > li:hover > ul {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+}
+
+.hover-menu > li > ul > li > ul > li > a {
+  display: block;
+  padding: 11px 20px;
+  color: #2c3e50;
+  text-decoration: none;
+  border-bottom: 1px solid #f0f0f0;
+  transition: background-color 0.2s ease, padding-left 0.2s ease;
+}
+
+.hover-menu > li > ul > li > ul > li:last-child > a {
+  border-bottom: none;
+  border-radius: 0 0 6px 6px;
+}
+
+.hover-menu > li > ul > li > ul > li:first-child > a {
+  border-radius: 6px 6px 0 0;
+}
+
+.hover-menu > li > ul > li > ul > li > a:hover {
+  background-color: #f7f9fc;
+  padding-left: 26px;
+  color: #2980b9;
+}

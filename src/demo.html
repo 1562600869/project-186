@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pure CSS Hover Menu - Demo</title>
+  <link rel="stylesheet" href="hover-menu.css">
+  <style>
+    body {
+      margin: 0;
+      padding: 40px;
+      background: #f5f6fa;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    h1 {
+      color: #2c3e50;
+      margin-bottom: 30px;
+    }
+    .demo-section {
+      margin-bottom: 60px;
+    }
+    .demo-section h2 {
+      color: #34495e;
+      font-size: 18px;
+      margin-bottom: 16px;
+    }
+    .spacer {
+      height: 250px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Pure CSS Hover Dropdown Menu - Demo</h1>
+
+  <!-- Demo 1: Basic dropdown -->
+  <div class="demo-section">
+    <h2>Basic Dropdown Menu</h2>
+    <nav>
+      <ul class="hover-menu">
+        <li><a href="#">Home</a></li>
+        <li class="has-submenu">
+          <a href="#">Products</a>
+          <ul>
+            <li><a href="#">Software</a></li>
+            <li><a href="#">Hardware</a></li>
+            <li><a href="#">Services</a></li>
+          </ul>
+        </li>
+        <li class="has-submenu">
+          <a href="#">Company</a>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Team</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="spacer"></div>
+
+  <!-- Demo 2: Nested submenu -->
+  <div class="demo-section">
+    <h2>Nested Submenu (Multi-level)</h2>
+    <nav>
+      <ul class="hover-menu">
+        <li><a href="#">Home</a></li>
+        <li class="has-submenu">
+          <a href="#">Categories</a>
+          <ul>
+            <li class="has-submenu">
+              <a href="#">Frontend</a>
+              <ul>
+                <li><a href="#">HTML</a></li>
+                <li><a href="#">CSS</a></li>
+                <li><a href="#">JavaScript</a></li>
+              </ul>
+            </li>
+            <li class="has-submenu">
+              <a href="#">Backend</a>
+              <ul>
+                <li><a href="#">Node.js</a></li>
+                <li><a href="#">Python</a></li>
+                <li><a href="#">Go</a></li>
+              </ul>
+            </li>
+            <li><a href="#">DevOps</a></li>
+          </ul>
+        </li>
+        <li class="has-submenu">
+          <a href="#">Resources</a>
+          <ul>
+            <li><a href="#">Documentation</a></li>
+            <li><a href="#">Tutorials</a></li>
+            <li><a href="#">FAQ</a></li>
+          </ul>
+        </li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="spacer"></div>
+
+</body>
+</html>
