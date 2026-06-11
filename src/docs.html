@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>纯CSS下拉菜单组件 - 使用文档</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 40px 20px;
+      color: #1a1a1a;
+      line-height: 1.7;
+      background: #fafafa;
+    }
+    h1 { font-size: 28px; border-bottom: 2px solid #1a1a2e; padding-bottom: 10px; margin-bottom: 24px; }
+    h2 { font-size: 20px; margin-top: 36px; margin-bottom: 12px; color: #1a1a2e; }
+    h3 { font-size: 16px; margin-top: 24px; margin-bottom: 8px; color: #333; }
+    pre {
+      background: #1a1a2e;
+      color: #e0e0e0;
+      padding: 16px 20px;
+      border-radius: 6px;
+      overflow-x: auto;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    code {
+      background: #e8eaf0;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-size: 13px;
+      color: #c7254e;
+    }
+    pre code { background: none; color: inherit; padding: 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 14px;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 10px 14px;
+      text-align: left;
+    }
+    th { background: #f0f2f5; }
+    .note {
+      background: #fff3cd;
+      border-left: 4px solid #ffc107;
+      padding: 12px 16px;
+      margin: 16px 0;
+      border-radius: 0 4px 4px 0;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>纯CSS下拉菜单组件 — 使用文档</h1>
+
+<p>本文档说明如何使用纯CSS（无JavaScript）实现一个基于 <code>.hover-menu</code> 的下拉菜单组件，包括HTML结构、箭头伪类实现和过渡动画机制。</p>
+
+<h2>1. 组件结构概览</h2>
+
+<p>组件的核心结构由三层嵌套组成：</p>
+
+<pre><code>.hover-menu          ← 触发容器（定位上下文）
+  ├── .menu-trigger  ← 触发按钮（含箭头伪元素）
+  └── .submenu       ← 下拉子菜单（ul 列表）
+        └── li > a   ← 菜单项</code></pre>
+
+<h3>基础HTML结构</h3>
+
+<pre><code>&lt;div class="hover-menu"&gt;
+  &lt;button class="menu-trigger"&gt;菜单标题&lt;/button&gt;
+  &lt;ul class="submenu"&gt;
+    &lt;li&gt;&lt;a href="#"&gt;选项一&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#"&gt;选项二&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#"&gt;选项三&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;</code></pre>
+
+<h2>2. 悬停展开机制</h2>
+
+<p>下拉菜单通过CSS <code>:hover</code> 伪类触发子菜单显示，无需任何JavaScript：</p>
+
+<pre><code>/* 默认隐藏子菜单 */
+.submenu {
+  max-height: 0;
+  opacity: 0;
+  visibility: hidden;
+  overflow: hidden;
+}
+
+/* 悬停 .hover-menu 时展开子菜单 */
+.hover-menu:hover > .submenu {
+  max-height: 500px;
+  opacity: 1;
+  visibility: visible;
+}</code></pre>
+
+<p>关键点：<code>.hover-menu</code> 设置 <code>position: relative</code>，子菜单使用 <code>position: absolute</code> 相对于触发器定位，确保下拉面板出现在按钮正下方。</p>
+
+<h2>3. 箭头伪类实现</h2>
+
+<p>箭头指示器通过 <code>::after</code> 伪元素实现，利用CSS border技巧绘制V形箭头，无需引入图标字体或图片。</p>
+
+<h3>3.1 触发按钮箭头</h3>
+
+<pre><code>.menu-trigger::after {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg) translateY(-2px);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}</code></pre>
+
+<p>原理：使用元素的 <code>border-right</code> 和 <code>border-bottom</code> 形成一个直角，通过 <code>rotate(45deg)</code> 旋转使其呈现为向下的V形箭头。</p>
+
+<h3>3.2 悬停时箭头翻转</h3>
+
+<p>当鼠标悬停 <code>.hover-menu</code> 时，箭头旋转180度变为朝上，暗示菜单已展开：</p>
+
+<pre><code>.hover-menu:hover > .menu-trigger::after {
+  transform: rotate(-135deg) translateY(-2px);
+}</code></pre>
+
+<table>
+  <thead>
+    <tr><th>状态</th><th>rotate 值</th><th>视觉效果</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>默认（收起）</td><td><code>rotate(45deg)</code></td><td>▼ 向下箭头</td></tr>
+    <tr><td>悬停（展开）</td><td><code>rotate(-135deg)</code></td><td>▲ 向上箭头</td></tr>
+  </tbody>
+</table>
+
+<h3>3.3 嵌套子菜单箭头</h3>
+
+<p>对于含二级子菜单的菜单项，使用 <code>.has-submenu</code> 类的 <code>::after</code> 伪元素绘制右向箭头：</p>
+
+<pre><code>.has-submenu::after {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+  float: right;
+  transition: transform 0.2s ease;
+}</code></pre>
+
+<h2>4. 过渡动画详解</h2>
+
+<p>组件使用多个CSS属性的组合实现平滑的展开/收起动画效果：</p>
+
+<h3>4.1 动画属性</h3>
+
+<table>
+  <thead>
+    <tr><th>属性</th><th>收起状态</th><th>展开状态</th><th>作用</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>max-height</code></td><td><code>0</code></td><td><code>500px</code></td><td>控制菜单高度变化</td></tr>
+    <tr><td><code>opacity</code></td><td><code>0</code></td><td><code>1</code></td><td>淡入淡出效果</td></tr>
+    <tr><td><code>visibility</code></td><td><code>hidden</code></td><td><code>visible</code></td><td>确保隐藏时不可交互</td></tr>
+    <tr><td><code>transform</code></td><td><code>translateY(-4px)</code></td><td><code>translateY(0)</code></td><td>轻微上滑进入效果</td></tr>
+  </tbody>
+</table>
+
+<h3>4.2 缓动函数</h3>
+
+<p>所有过渡使用 <code>cubic-bezier(0.4, 0, 0.2, 1)</code> 缓动曲线（Material Design 标准曲线），使动画在开始阶段加速、结束阶段减速，呈现自然的运动感。</p>
+
+<h3>4.3 收起与展开的时序差异</h3>
+
+<p>展开时 <code>opacity</code> 有 <code>0.05s</code> 延迟，让高度先开始变化再淡入内容；收起时 <code>visibility</code> 的过渡延迟设为 <code>0.35s</code>，确保其他动画播完后再隐藏元素。</p>
+
+<pre><code>/* 展开时序 */
+transition:
+  max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+  opacity 0.25s ease 0.05s,
+  transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+  visibility 0s linear 0s;
+
+/* 收起时序 */
+transition:
+  max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+  opacity 0.25s ease,
+  transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+  visibility 0s linear 0.35s;</code></pre>
+
+<h2>5. 多级嵌套菜单</h2>
+
+<p>支持在 <code>.submenu</code> 的 <code>&lt;li&gt;</code> 上再次添加 <code>.hover-menu</code> 类实现多级菜单：</p>
+
+<pre><code>&lt;ul class="submenu"&gt;
+  &lt;li class="hover-menu"&gt;
+    &lt;a href="#" class="has-submenu"&gt;父级选项&lt;/a&gt;
+    &lt;ul class="submenu submenu--nested"&gt;
+      &lt;li&gt;&lt;a href="#"&gt;子选项&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+
+<p>嵌套子菜单通过 <code>.submenu--nested</code> 类调整定位，使其出现在父菜单项的右侧而非下方。</p>
+
+<h2>6. CSS类速查表</h2>
+
+<table>
+  <thead>
+    <tr><th>类名</th><th>用途</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>.hover-menu</code></td><td>下拉菜单触发容器，提供定位上下文和悬停触发</td></tr>
+    <tr><td><code>.menu-trigger</code></td><td>触发按钮，携带下箭头伪元素</td></tr>
+    <tr><td><code>.submenu</code></td><td>下拉子菜单面板</td></tr>
+    <tr><td><code>.submenu--nested</code></td><td>嵌套子菜单定位修饰（右侧展开）</td></tr>
+    <tr><td><code>.has-submenu</code></td><td>含二级菜单的项，携带右箭头伪元素</td></tr>
+  </tbody>
+</table>
+
+<div class="note">
+  <strong>注意：</strong>本组件依赖 <code>:hover</code> 伪类触发交互。在移动端触摸屏设备上，<code>:hover</code> 的行为与桌面浏览器不同（通常需要点击触发且会"粘滞"），当前版本未包含针对触摸屏的兼容方案。如需支持移动端，建议后续通过 <code>@media (hover: hover)</code> 媒体查询和 JavaScript <code>click</code> 事件进行增强。
+</div>
+
+</body>
+</html>

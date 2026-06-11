@@ -1,0 +1,179 @@
+/* ============================================
+   纯CSS下拉菜单组件样式
+   ============================================ */
+
+/* 基础重置 */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background-color: #f0f2f5;
+  padding: 40px 20px;
+}
+
+h1 {
+  text-align: center;
+  color: #1a1a1a;
+  margin-bottom: 30px;
+  font-size: 24px;
+}
+
+/* 导航栏容器 */
+.navbar {
+  display: flex;
+  gap: 4px;
+  background-color: #1a1a2e;
+  padding: 0 16px;
+  border-radius: 8px;
+  max-width: 800px;
+  margin: 0 auto;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* -------------------------------------------
+   .hover-menu — 下拉菜单触发容器
+   核心结构：.hover-menu > .menu-trigger + .submenu
+   悬停 .hover-menu 时展开 .submenu
+   ------------------------------------------- */
+.hover-menu {
+  position: relative;
+}
+
+/* 触发按钮样式 */
+.menu-trigger {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 20px;
+  background: none;
+  border: none;
+  color: #e0e0e0;
+  font-size: 15px;
+  cursor: pointer;
+  transition: color 0.2s ease, background-color 0.2s ease;
+  white-space: nowrap;
+}
+
+.menu-trigger:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* -------------------------------------------
+   箭头伪类实现
+   使用 ::after 伪元素绘制下拉箭头指示器
+   悬停时箭头旋转180度，提示菜单已展开
+   ------------------------------------------- */
+.menu-trigger::after {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg) translateY(-2px);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hover-menu:hover > .menu-trigger::after {
+  transform: rotate(-135deg) translateY(-2px);
+}
+
+/* -------------------------------------------
+   .submenu — 下拉子菜单
+   默认隐藏，通过 max-height + opacity 过渡动画展开
+   ------------------------------------------- */
+.submenu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 180px;
+  list-style: none;
+  background-color: #ffffff;
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  padding: 6px 0;
+
+  /* 过渡动画：初始状态 */
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition:
+    max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.25s ease,
+    transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    visibility 0s linear 0.35s;
+}
+
+/* 悬停时展开子菜单 */
+.hover-menu:hover > .submenu {
+  max-height: 500px;
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  transition:
+    max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.25s ease 0.05s,
+    transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    visibility 0s linear 0s;
+}
+
+/* 子菜单项样式 */
+.submenu li {
+  list-style: none;
+}
+
+.submenu a {
+  display: block;
+  padding: 10px 20px;
+  color: #333333;
+  text-decoration: none;
+  font-size: 14px;
+  transition: background-color 0.15s ease, color 0.15s ease, padding-left 0.2s ease;
+}
+
+.submenu a:hover {
+  background-color: #f0f4ff;
+  color: #1a56db;
+  padding-left: 24px;
+}
+
+/* -------------------------------------------
+   嵌套子菜单的箭头指示器
+   使用 ::after 伪元素在含子菜单的项上显示右箭头
+   ------------------------------------------- */
+.has-submenu::after {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+  float: right;
+  margin-top: 6px;
+  transition: transform 0.2s ease;
+}
+
+.has-submenu:hover::after {
+  transform: rotate(45deg);
+}
+
+/* 嵌套子菜单位置调整 */
+.submenu--nested {
+  top: -6px;
+  left: 100%;
+  transform: translateX(-4px);
+}
+
+.hover-menu:hover > .submenu--nested {
+  transform: translateX(0);
+}

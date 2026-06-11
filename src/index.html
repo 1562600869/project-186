@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>纯CSS下拉菜单组件</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>纯CSS下拉菜单组件演示</h1>
+
+  <nav class="navbar">
+    <!-- 基础下拉菜单 -->
+    <div class="hover-menu">
+      <button class="menu-trigger">产品与服务</button>
+      <ul class="submenu">
+        <li><a href="#">云计算</a></li>
+        <li><a href="#">人工智能</a></li>
+        <li><a href="#">大数据</a></li>
+        <li><a href="#">物联网</a></li>
+      </ul>
+    </div>
+
+    <!-- 多级嵌套菜单 -->
+    <div class="hover-menu">
+      <button class="menu-trigger">解决方案</button>
+      <ul class="submenu">
+        <li class="hover-menu">
+          <a href="#" class="has-submenu">行业方案</a>
+          <ul class="submenu submenu--nested">
+            <li><a href="#">金融行业</a></li>
+            <li><a href="#">医疗健康</a></li>
+            <li><a href="#">智能制造</a></li>
+          </ul>
+        </li>
+        <li class="hover-menu">
+          <a href="#" class="has-submenu">技术方案</a>
+          <ul class="submenu submenu--nested">
+            <li><a href="#">微服务架构</a></li>
+            <li><a href="#">Serverless</a></li>
+          </ul>
+        </li>
+        <li><a href="#">客户案例</a></li>
+      </ul>
+    </div>
+
+    <!-- 带图标的菜单 -->
+    <div class="hover-menu">
+      <button class="menu-trigger">资源中心</button>
+      <ul class="submenu">
+        <li><a href="#">开发文档</a></li>
+        <li><a href="#">API参考</a></li>
+        <li><a href="#">社区论坛</a></li>
+        <li><a href="#">视频教程</a></li>
+      </ul>
+    </div>
+
+    <div class="hover-menu">
+      <button class="menu-trigger">关于我们</button>
+      <ul class="submenu">
+        <li><a href="#">公司介绍</a></li>
+        <li><a href="#">加入我们</a></li>
+        <li><a href="#">联系方式</a></li>
+      </ul>
+    </div>
+  </nav>
+</body>
+</html>
